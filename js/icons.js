@@ -356,6 +356,16 @@ export function shapeSVG(kind, color){
   if(kind==='Persegi panjang') return `<svg class="shape-svg" viewBox="0 0 160 120"><rect x="14" y="30" width="132" height="60" rx="14" fill="${c}"/></svg>`;
   if(kind==='Segitiga') return `<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 16 L106 100 L14 100 Z" fill="${c}" stroke-linejoin="round"/></svg>`;
   if(kind==='Bintang') return `<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 12 L72 44 L106 44 L78 64 L88 98 L60 78 L32 98 L42 64 L14 44 L48 44 Z" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Hati') return `<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 100 C20 70 14 44 32 32 C46 23 58 30 60 42 C62 30 74 23 88 32 C106 44 100 70 60 100 Z" fill="${c}"/></svg>`;
+  if(kind==='Oval') return `<svg class="shape-svg" viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="44" ry="28" fill="${c}"/></svg>`;
+  if(kind==='Trapesium') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="32,32 88,32 104,88 16,88" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Jajar Genjang') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="42,32 100,32 78,88 20,88" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Belah Ketupat') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,14 100,60 60,106 20,60" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Layang-layang') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,12 92,60 60,108 28,60" fill="${c}" stroke-linejoin="round"/><line x1="60" y1="108" x2="60" y2="118" stroke="${c}" stroke-width="3"/></svg>`;
+  if(kind==='Segi Lima') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,16 99,47 84,94 36,94 21,47" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Segi Enam') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="60,14 99,37 99,83 60,106 21,83 21,37" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Bulan') return `<svg class="shape-svg" viewBox="0 0 120 120"><path d="M78 14 C48 14 28 34 28 60 C28 86 48 106 78 106 C63 91 56 76 56 60 C56 44 63 29 78 14 Z" fill="${c}" stroke-linejoin="round"/></svg>`;
+  if(kind==='Panah') return `<svg class="shape-svg" viewBox="0 0 120 120"><polygon points="14,46 70,46 70,26 106,60 70,94 70,74 14,74" fill="${c}" stroke-linejoin="round"/></svg>`;
   return `<svg class="shape-svg" viewBox="0 0 120 120"><path d="M60 100 C20 70 14 44 32 32 C46 23 58 30 60 42 C62 30 74 23 88 32 C106 44 100 70 60 100 Z" fill="${c}"/></svg>`;
 }
 
