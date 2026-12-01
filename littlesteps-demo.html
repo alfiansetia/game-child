@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LittleSteps — Belajar Sambil Bermain</title>
+<style>
+  :root {
+    --ink: #263449; --muted: #718096; --paper: #fbfaf7; --white: #fff;
+    --blue: #dceeff; --yellow: #fff0c7; --green: #e1f2df;
+    --pink: #fbe3e8; --purple: #ece5ff; --line: #edf0f3;
+    --shadow: 0 12px 34px rgba(37, 52, 73, .07);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Nunito", "Trebuchet MS", system-ui, sans-serif; }
+  button { font: inherit; cursor: pointer; border: 0; }
+  .app { max-width: 1180px; margin: auto; min-height: 100vh; padding: 26px 34px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:42px; }
+  .brand { display:flex; align-items:center; gap:12px; font-size:21px; font-weight:900; letter-spacing:-.6px; }
+  .brand-mark { width:38px; height:38px; border-radius:13px; background:#dceeff; display:grid; place-items:center; }
+  .brand-mark span { width:14px; height:14px; background:#6c9dcc; border-radius:50%; }
+  .header-note { color:var(--muted); font-size:14px; }
+  .view { display:none; animation: appear .25s ease; }
+  .view.active { display:block; }
+  @keyframes appear { from {opacity:0; transform:translateY(7px)} to {opacity:1; transform:none} }
+  .welcome { text-align:center; margin:0 auto 32px; }
+  .eyebrow { color:#7c91a8; font-size:13px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; }
+  h1 { font-size:clamp(30px,4vw,43px); margin:9px 0 8px; letter-spacing:-1.6px; }
+  .sub { color:var(--muted); margin:0; font-size:16px; }
+  .category-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .category { min-height:190px; border-radius:25px; padding:24px; display:flex; flex-direction:column;
+    align-items:flex-start; justify-content:space-between; text-align:left; box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease; color:var(--ink); }
+  .category:hover { transform:translateY(-4px); box-shadow:0 16px 38px rgba(37,52,73,.11); }
+  .category .art { align-self:center; font-size:66px; line-height:1.1; font-weight:900; color:#435a73; }
+  .category .name { font-size:21px; font-weight:900; }
+  .category .hint { color:#78879a; font-size:13px; margin-top:3px; }
+  .c-blue{background:var(--blue)} .c-yellow{background:var(--yellow)}
+  .c-green{background:var(--green)} .c-pink{background:var(--pink)}
+  .c-purple{background:var(--purple)} .c-white{background:#fff;border:1px solid var(--line)}
+  .section-top { display:flex; align-items:center; gap:16px; margin-bottom:28px; }
+  .back { width:46px; height:46px; border-radius:15px; background:white; box-shadow:var(--shadow); color:var(--ink); font-size:22px; }
+  .section-top h2 { margin:0; font-size:28px; letter-spacing:-.8px; }
+  .section-top p { margin:3px 0 0; color:var(--muted); font-size:14px; }
+  .lesson-shell { max-width:850px; margin:0 auto; }
+  .lesson-card { background:white; border:1px solid var(--line); border-radius:30px; box-shadow:var(--shadow);
+    min-height:430px; padding:34px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .lesson-visual { min-height:230px; display:grid; place-items:center; font-size:clamp(110px,18vw,180px);
+    line-height:1; font-weight:900; color:#344b65; }
+  .lesson-visual.letter { font-size:clamp(150px,24vw,230px); color:#537da7; }
+  .lesson-visual.word { font-size:clamp(64px,10vw,104px); letter-spacing:2px; }
+  .lesson-name { font-size:30px; font-weight:900; margin:12px 0 20px; }
+  .lesson-actions { display:flex; gap:12px; align-items:center; justify-content:center; }
+  .sound { background:#e3f0ff; color:#3d6e9d; border-radius:17px; padding:15px 24px; font-weight:900; font-size:16px; }
+  .sound:active { transform:scale(.97); }
+  .nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:20px; }
+  .nav-btn { padding:13px 20px; border-radius:15px; background:white; color:var(--ink); box-shadow:var(--shadow); font-weight:800; }
+  .nav-btn.primary { background:#344b65; color:white; }
+  .counter { color:var(--muted); font-size:14px; font-weight:700; }
+  .tabs { display:flex; justify-content:center; gap:8px; margin:0 0 22px; flex-wrap:wrap; }
+  .tab { background:white; color:#68798d; border:1px solid var(--line); border-radius:13px; padding:10px 17px; font-weight:800; }
+  .tab.active { background:#344b65; color:white; border-color:#344b65; }
+  .syllable-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; width:100%; max-width:650px; }
+  .syllable { aspect-ratio:1.25; border-radius:18px; background:#eef5fc; color:#42698f; font-size:clamp(25px,4vw,38px); font-weight:900; }
+  .syllable:nth-child(5n+2){background:#fff4d9;color:#94743c}
+  .syllable:nth-child(5n+3){background:#eaf5e8;color:#5b8057}
+  .syllable:nth-child(5n+4){background:#fcecf0;color:#a66c7c}
+  .syllable:nth-child(5n){background:#f0ebff;color:#7765a5}
+  .syllable:active { transform:scale(.96); }
+  .reading-card { width:100%; display:flex; flex-direction:column; align-items:center; }
+  .reading-card .lesson-visual { min-height:180px; }
+  .reading-card .lesson-name { margin-bottom:26px; }
+  footer { text-align:center; margin-top:42px; color:#9aa5b2; font-size:12px; }
+  @media(max-width:760px) {
+    .app{padding:20px 18px 30px} header{margin-bottom:30px}
+    .category-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .category{min-height:155px;padding:18px;border-radius:20px}
+    .category .art{font-size:53px}.category .name{font-size:18px}
+    .lesson-card{padding:22px;min-height:390px}
+  }
+  @media(max-width:420px) {
+    .category-grid{grid-template-columns:1fr 1fr}
+    .category{min-height:140px}.category .art{font-size:44px}
+    .header-note{display:none}.syllable-grid{gap:7px}
+    .syllable{border-radius:12px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="brand-mark"><span></span></div>LittleSteps</div>
+    <div class="header-note">Teman belajar kecilmu</div>
+  </header>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="welcome">
+        <div class="eyebrow">Waktunya belajar</div>
+        <h1>Mau belajar apa hari ini?</h1>
+        <p class="sub">Pilih satu untuk mulai.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category c-blue" onclick="openCategory('animals')">
+          <div class="art">🐘</div><div><div class="name">Hewan</div><div class="hint">Kenali teman-teman hewan</div></div>
+        </button>
+        <button class="category c-yellow" onclick="openCategory('shapes')">
+          <div class="art">△</div><div><div class="name">Bentuk</div><div class="hint">Lingkaran, kotak, dan lainnya</div></div>
+        </button>
+        <button class="category c-green" onclick="openCategory('colors')">
+          <div class="art" style="color:#6b9c70">●</div><div><div class="name">Warna</div><div class="hint">Kenali warna di sekitar kita</div></div>
+        </button>
+        <button class="category c-pink" onclick="openCategory('numbers')">
+          <div class="art">123</div><div><div class="name">Angka</div><div class="hint">Belajar berhitung</div></div>
+        </button>
+        <button class="category c-purple" onclick="openCategory('letters')">
+          <div class="art">Aa</div><div><div class="name">Huruf</div><div class="hint">Huruf besar dan kecil</div></div>
+        </button>
+        <button class="category c-white" onclick="openCategory('reading')">
+          <div class="art" style="font-size:48px">A I U</div><div><div class="name">Membaca</div><div class="hint">Mulai dari bunyi huruf</div></div>
+        </button>
+      </div>
+    </section>
+
+    <section id="lesson" class="view">
+      <div class="section-top">
+        <button class="back" onclick="goHome()" aria-label="Kembali">←</button>
+        <div><h2 id="category-title">Hewan</h2><p id="category-subtitle">Ayo kenali bersama</p></div>
+      </div>
+      <div id="lesson-content" class="lesson-shell"></div>
+    </section>
+  </main>
+  <footer>LittleSteps · Belajar dengan cara sederhana</footer>
+</div>
+
+<script>
+const content = {
+  animals: { title:'Hewan', subtitle:'Kenali nama dan suara hewan', items:[
+    ['🐱','Kucing'],['🐶','Anjing'],['🐮','Sapi'],['🐘','Gajah'],['🦁','Singa'],['🐰','Kelinci']
+  ]},
+  shapes: { title:'Bentuk', subtitle:'Kenali berbagai bentuk', items:[
+    ['●','Lingkaran'],['■','Persegi'],['▰','Persegi panjang'],['▲','Segitiga'],['★','Bintang'],['♥','Hati']
+  ]},
+  colors: { title:'Warna', subtitle:'Kenali warna-warna', items:[
+    ['●','Merah','#e77777'],['●','Biru','#6e9ed1'],['●','Kuning','#e9c65f'],['●','Hijau','#75ad7b'],['●','Ungu','#9a83c7'],['●','Oranye','#e89a62']
+  ]},
+  numbers: { title:'Angka', subtitle:'Ayo kenali angka', items:[
+    ['0','Nol'],['1','Satu'],['2','Dua'],['3','Tiga'],['4','Empat'],['5','Lima'],['6','Enam'],['7','Tujuh'],['8','Delapan'],['9','Sembilan'],['10','Sepuluh']
+  ]},
+  letters: { title:'Huruf', subtitle:'Kenali huruf besar dan kecil', items:
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((v)=>[v+' '+v.toLowerCase(),v])
+  }
+};
+let activeItems = [], activeIndex = 0, activeCategory = '';
+function speak(text) {
+  if (!('speechSynthesis' in window)) { alert('Browser ini belum mendukung suara.'); return; }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'id-ID'; utterance.rate = 0.82; utterance.pitch = 1.05;
+  speechSynthesis.speak(utterance);
+}
+function openCategory(key) {
+  activeCategory = key;
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('lesson').classList.add('active');
+  if (key === 'reading') renderReading();
+  else {
+    activeItems = content[key].items; activeIndex = 0;
+    document.getElementById('category-title').textContent = content[key].title;
+    document.getElementById('category-subtitle').textContent = content[key].subtitle;
+    renderItem();
+  }
+}
+function renderItem() {
+  const item = activeItems[activeIndex];
+  let visualStyle = '';
+  if(activeCategory==='letters') visualStyle='letter';
+  if(activeCategory==='numbers') visualStyle='letter';
+  if(activeCategory==='colors') visualStyle='letter';
+  if(activeCategory==='shapes') visualStyle='letter';
+  const visualColor = item[2] ? `style="color:${item[2]}"` : '';
+  document.getElementById('lesson-content').innerHTML = `
+    <div class="lesson-card">
+      <div class="lesson-visual ${visualStyle}" ${visualColor}>${item[0]}</div>
+      <div class="lesson-name">${item[1]}</div>
+      <button class="sound" onclick="speak('${item[1]}')">Dengarkan</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="move(-1)" ${activeIndex===0?'disabled':''}>Sebelumnya</button>
+      <span class="counter">${activeIndex+1} / ${activeItems.length}</span>
+      <button class="nav-btn primary" onclick="move(1)" ${activeIndex===activeItems.length-1?'disabled':''}>Berikutnya</button>
+    </div>`;
+}
+function move(step) { activeIndex=Math.max(0,Math.min(activeItems.length-1,activeIndex+step)); renderItem(); }
+function renderReading() {
+  document.getElementById('category-title').textContent='Belajar Membaca';
+  document.getElementById('category-subtitle').textContent='Dengarkan dan ikuti bunyinya';
+  document.getElementById('lesson-content').innerHTML=`
+    <div class="tabs">
+      <button class="tab active" onclick="showReading('vowels',this)">Vokal</button>
+      <button class="tab" onclick="showReading('syllables',this)">Suku kata</button>
+      <button class="tab" onclick="showReading('words',this)">Kata</button>
+    </div><div id="reading-area"></div>`;
+  showReading('vowels',document.querySelector('.tab'));
+}
+function showReading(type,button) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(button) button.classList.add('active');
+  const area=document.getElementById('reading-area');
+  if(type==='vowels') {
+    area.innerHTML=`<div class="lesson-card"><div class="syllable-grid">${'AIUEO'.split('').map(x=>`<button class="syllable" onclick="speak('${x}')">${x}</button>`).join('')}</div></div>`;
+  } else if(type==='syllables') {
+    const rows=['BA BI BU BE BO','CA CI CU CE CO','DA DI DU DE DO','MA MI MU ME MO','PA PI PU PE PO','SA SI SU SE SO'];
+    area.innerHTML=`<div class="lesson-card"><div class="syllable-grid">${rows.join(' ').split(' ').map(x=>`<button class="syllable" onclick="speak('${x}')">${x}</button>`).join('')}</div></div>`;
+  } else {
+    const words=['BOLA','BUKU','MAMA','PAPA','SAPI','SUSU'];
+    area.innerHTML=`<div class="lesson-card"><div class="syllable-grid">${words.map(x=>`<button class="syllable" onclick="speak('${x}')">${x}</button>`).join('')}</div></div>`;
+  }
+}
+function goHome() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  document.getElementById('lesson').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+}
+</script>
+</body>
+</html>
