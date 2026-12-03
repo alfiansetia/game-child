@@ -32,6 +32,7 @@
   .c-blue{background:var(--blue)} .c-yellow{background:var(--yellow)}
   .c-green{background:var(--green)} .c-pink{background:var(--pink)}
   .c-purple{background:var(--purple)} .c-white{background:#fff;border-color:var(--line)}
+  .c-teal{background:#dff2e3}
   .section-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
   .back{width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:var(--shadow);
     display:grid;place-items:center;flex:none;border:1px solid var(--line)}
@@ -47,6 +48,8 @@
   .lesson-visual img.animal-img{width:min(280px,34vh,72vw);height:min(280px,34vh,72vw);object-fit:contain;filter:drop-shadow(0 10px 22px rgba(37,52,73,.14))}
   .lesson-visual .big-letter{font-size:clamp(120px,24vh,190px);font-weight:900;color:#537da7;line-height:1;letter-spacing:-3px}
   .lesson-visual .big-number{font-size:clamp(110px,22vh,180px);font-weight:900;color:#334b65;line-height:1}
+  .lesson-visual .big-hijaiyyah{font-size:clamp(130px,26vh,200px);font-weight:900;color:#2f6b3a;line-height:1.2;
+    font-family:"Amiri","Traditional Arabic","Scheherazade New",serif}
   .lesson-visual .shape-svg{width:min(200px,28vh,55vw);height:min(200px,28vh,55vw)}
   .lesson-visual .color-dot{width:min(180px,26vh,50vw);height:min(180px,26vh,50vw);border-radius:50%;
     box-shadow:inset 0 -12px 24px rgba(0,0,0,.08), 0 12px 28px rgba(0,0,0,.08);border:6px solid #fff;outline:1px solid var(--line)}
@@ -126,6 +129,7 @@
     .lesson-visual svg.animal{width:min(200px,60vw);height:min(200px,60vw)}
     .lesson-visual .big-letter{font-size:clamp(120px,32vw,170px)}
     .lesson-visual .big-number{font-size:clamp(110px,30vw,160px)}
+    .lesson-visual .big-hijaiyyah{font-size:clamp(130px,34vw,180px)}
     .lesson-name{font-size:26px;margin:8px 0 10px}
     .syllable-grid{grid-template-columns:repeat(3,1fr)}
     .syllable{min-height:76px;font-size:26px}

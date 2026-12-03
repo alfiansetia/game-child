@@ -7,6 +7,7 @@ export const store = {
   numberOrder: 'urut',
   animalOrder: 'urut',
   shapeOrder: 'urut',
+  hijaiyyahOrder: 'urut',
   readingConsonant: 'B',
   readingCase: 'upper',
   readingVowelCase: 'upper',

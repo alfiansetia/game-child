@@ -112,6 +112,7 @@ document.addEventListener('click', (e)=>{
   else if(action==='number-order'){ store.numberOrder=value; renderItem(); }
   else if(action==='animal-order'){ store.animalOrder=value; renderItem(); }
   else if(action==='shape-order'){ store.shapeOrder=value; renderItem(); }
+  else if(action==='hijaiyyah-order'){ store.hijaiyyahOrder=value; renderItem(); }
   else if(readingModule.handleAction(action, value)){ /* ditangani modul reading */ }
 });
 

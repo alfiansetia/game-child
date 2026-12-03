@@ -1,11 +1,11 @@
 # LittleSteps — Belajar Sambil Bermain
 
-Aplikasi belajar anak (TK / awal SD) berbahasa Indonesia: Hewan, Bentuk, Warna, Angka, Huruf, dan Membaca. Tanpa emoticon, ringan, jalan offline, dan mudah ditambah modul baru.
+Aplikasi belajar anak (TK / awal SD) berbahasa Indonesia: Hewan, Bentuk, Warna, Angka, Huruf, Hijaiyyah, dan Membaca. Tanpa emoticon, ringan, jalan offline, dan mudah ditambah modul baru.
 
 ## Fitur
-- **6 modul**: Hewan (78 gambar PNG), Bentuk, Warna, Angka 0-10, Huruf A-Z, Membaca (Vokal / Suku kata konsonan B-Z / Kata).
+- **6 modul**: Hewan (78 gambar PNG), Bentuk, Warna, Angka 0-10, Huruf A-Z, Hijaiyyah (28 huruf Alif-Ya), Membaca (Vokal / Suku kata konsonan B-Z / Kata).
 - **Huruf besar/kecil**: toggle Besar/Kecil di modul Huruf dan Suku kata.
-- **Mode acak**: Huruf, Angka, dan Hewan punya opsi Urut/Acak. Tombol Berikutnya berubah jadi Acak saat mode acak aktif.
+- **Mode acak**: Huruf, Angka, Hewan, Bentuk, dan Hijaiyyah punya opsi Urut/Acak. Tombol Berikutnya berubah jadi Acak saat mode acak aktif.
 - **Suara Bahasa Indonesia**: Web Speech API + pengaturan suara (tombol gerigi kanan bawah) — pilih suara, kecepatan, nada, tersimpan di `localStorage`.
 - **Ramah anak**: tombol dan huruf besar, satu ketuk satu bunyi, navigasi keyboard kiri/kanan, muat di layar laptop tanpa scroll jauh.
 
@@ -32,7 +32,7 @@ js/ui.js              -> ikon tombol kecil
 js/modules/
   registry.js         -> daftar modul (tambah modul cukup edit sini)
   animals.js          -> 78 hewan dari hewan/*.png + Urut/Acak
-  shapes.js / colors.js / numbers.js / letters.js
+  shapes.js / colors.js / numbers.js / letters.js / hijaiyyah.js
   reading.js          -> tab Vokal / Suku kata / Kata
 hewan/*.png           -> gambar hewan (nama file kebab-case)
 ai/                   -> aturan kerja AI (wajib dibaca sebelum ubah kode)
